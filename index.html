@@ -1,0 +1,764 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>For Aimie!! 💜</title>
+
+  <!-- GOOGLE FONT -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+
+  <style>
+
+    /* =========================
+       GLOBAL
+    ========================= */
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      font-family:'Poppins',sans-serif;
+      background:#07070a;
+      color:white;
+      overflow-x:hidden;
+
+      background-image:
+      radial-gradient(circle at top left, rgba(128,0,255,0.15), transparent 30%),
+      radial-gradient(circle at bottom right, rgba(180,0,255,0.12), transparent 30%);
+    }
+
+    /* =========================
+       NAVBAR
+    ========================= */
+
+    nav{
+      position:fixed;
+      width:100%;
+      top:0;
+      z-index:999;
+
+      padding:20px 10%;
+
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+
+      background:rgba(10,10,15,0.45);
+      backdrop-filter:blur(12px);
+
+      border-bottom:1px solid rgba(255,255,255,0.08);
+    }
+
+    nav h2{
+      color:#c77dff;
+      font-weight:700;
+    }
+
+    nav ul{
+      display:flex;
+      gap:20px;
+      list-style:none;
+    }
+
+    nav a{
+      color:#ececec;
+      text-decoration:none;
+      transition:0.3s;
+    }
+
+    nav a:hover{
+      color:#c77dff;
+    }
+
+    /* =========================
+       HERO
+    ========================= */
+
+    .hero{
+      height:100vh;
+
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+
+      text-align:center;
+      padding:20px;
+      position:relative;
+    }
+
+    .hero h1{
+      font-size:4rem;
+      margin-bottom:20px;
+
+      background:linear-gradient(
+      90deg,
+      #ffffff,
+      #c77dff,
+      #9d4edd
+      );
+
+      -webkit-background-clip:text;
+      -webkit-text-fill-color:transparent;
+
+      animation:fadeUp 1s ease;
+    }
+
+    .hero p{
+      max-width:700px;
+      color:#d6d6d6;
+      line-height:1.9;
+
+      animation:fadeUp 1.5s ease;
+    }
+
+    /* =========================
+       BUTTON
+    ========================= */
+
+    .btn{
+      margin-top:30px;
+      padding:14px 30px;
+
+      border:none;
+      border-radius:50px;
+
+      background:linear-gradient(
+      135deg,
+      #7b2cbf,
+      #c77dff
+      );
+
+      color:white;
+
+      cursor:pointer;
+
+      font-size:1rem;
+      font-weight:600;
+
+      transition:0.35s;
+
+      box-shadow:0 0 20px rgba(157,78,221,0.4);
+    }
+
+    .btn:hover{
+      transform:translateY(-3px) scale(1.03);
+
+      box-shadow:
+      0 0 25px rgba(199,125,255,0.7),
+      0 0 50px rgba(123,44,191,0.4);
+    }
+
+    /* =========================
+       SECTION
+    ========================= */
+
+    section{
+      padding:100px 10%;
+    }
+
+    .section-title{
+      text-align:center;
+      font-size:2.5rem;
+      margin-bottom:50px;
+
+      color:#c77dff;
+    }
+
+    /* =========================
+       CARDS
+    ========================= */
+
+    .cards{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:25px;
+    }
+
+    .card{
+      background:rgba(255,255,255,0.04);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      padding:30px;
+      border-radius:24px;
+
+      transition:0.4s;
+
+      backdrop-filter:blur(12px);
+
+      box-shadow:0 0 20px rgba(128,0,255,0.08);
+    }
+
+    .card:hover{
+      transform:translateY(-10px);
+
+      border-color:#c77dff;
+
+      box-shadow:
+      0 0 30px rgba(199,125,255,0.25);
+    }
+
+    .card h3{
+      margin-bottom:15px;
+      color:#c77dff;
+    }
+
+    .card p{
+      color:#d0d0d0;
+      line-height:1.8;
+    }
+
+    /* =========================
+       GALLERY
+    ========================= */
+
+    .gallery{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:20px;
+    }
+
+    .gallery img{
+      width:100%;
+      height:300px;
+      object-fit:cover;
+
+      border-radius:22px;
+
+      transition:0.4s;
+
+      border:2px solid rgba(255,255,255,0.05);
+    }
+
+    .gallery img:hover{
+      transform:scale(1.03);
+
+      border-color:#9d4edd;
+
+      box-shadow:
+      0 0 25px rgba(157,78,221,0.45);
+    }
+
+    /* =========================
+       TIMELINE
+    ========================= */
+
+    .timeline{
+      position:relative;
+      margin:auto;
+      max-width:800px;
+    }
+
+    .timeline::after{
+      content:'';
+
+      position:absolute;
+
+      width:4px;
+
+      background:linear-gradient(
+      to bottom,
+      #7b2cbf,
+      #c77dff
+      );
+
+      top:0;
+      bottom:0;
+      left:50%;
+
+      margin-left:-2px;
+    }
+
+    .container{
+      padding:20px 40px;
+      position:relative;
+      width:50%;
+    }
+
+    .container.left{
+      left:0;
+    }
+
+    .container.right{
+      left:50%;
+    }
+
+    .content{
+      background:rgba(255,255,255,0.04);
+
+      padding:20px;
+
+      border-radius:18px;
+
+      backdrop-filter:blur(10px);
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      transition:0.3s;
+    }
+
+    .content:hover{
+      border-color:#c77dff;
+
+      box-shadow:
+      0 0 25px rgba(157,78,221,0.25);
+    }
+
+    .content h3{
+      color:#c77dff;
+      margin-bottom:10px;
+    }
+
+    /* =========================
+       LETTER
+    ========================= */
+
+    .letter{
+      max-width:900px;
+      margin:auto;
+
+      background:rgba(255,255,255,0.04);
+
+      padding:50px;
+
+      border-radius:30px;
+
+      line-height:2;
+
+      color:#e5e5e5;
+
+      border:1px solid rgba(255,255,255,0.08);
+
+      box-shadow:
+      0 0 40px rgba(123,44,191,0.12);
+    }
+
+    /* =========================
+       REASONS
+    ========================= */
+
+    .reason-box{
+      text-align:center;
+      max-width:700px;
+      margin:auto;
+    }
+
+    .reason{
+      margin-top:30px;
+
+      font-size:1.3rem;
+
+      color:#e0aaff;
+
+      min-height:60px;
+    }
+
+    /* =========================
+       FOOTER
+    ========================= */
+
+    footer{
+      text-align:center;
+      padding:40px;
+      color:#888;
+    }
+
+    /* =========================
+       HEARTS
+    ========================= */
+
+    .heart{
+      position:fixed;
+
+      animation:float 4s linear forwards;
+
+      z-index:9999;
+
+      pointer-events:none;
+
+      color:#c77dff;
+
+      text-shadow:
+      0 0 10px rgba(199,125,255,0.7),
+      0 0 20px rgba(123,44,191,0.5);
+    }
+
+    /* =========================
+       ANIMATION
+    ========================= */
+
+    @keyframes float{
+
+      0%{
+        transform:translateY(0) scale(1);
+        opacity:1;
+      }
+
+      100%{
+        transform:translateY(-100vh) scale(1.8);
+        opacity:0;
+      }
+    }
+
+    @keyframes fadeUp{
+
+      from{
+        opacity:0;
+        transform:translateY(30px);
+      }
+
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* =========================
+       SCROLLBAR
+    ========================= */
+
+    ::-webkit-scrollbar{
+      width:10px;
+    }
+
+    ::-webkit-scrollbar-track{
+      background:#090909;
+    }
+
+    ::-webkit-scrollbar-thumb{
+      background:#7b2cbf;
+      border-radius:20px;
+    }
+
+    /* =========================
+       MOBILE
+    ========================= */
+
+    @media(max-width:768px){
+
+      .hero h1{
+        font-size:2.7rem;
+      }
+
+      nav{
+        padding:15px 5%;
+      }
+
+      nav ul{
+        gap:12px;
+        font-size:0.9rem;
+      }
+
+      .timeline::after{
+        left:20px;
+      }
+
+      .container{
+        width:100%;
+        padding-left:70px;
+        padding-right:25px;
+      }
+
+      .container.right{
+        left:0;
+      }
+
+      .letter{
+        padding:30px;
+      }
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <!-- NAVBAR -->
+
+  <nav>
+
+    <h2>💜 For Aimieeee~~</h2>
+
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#letter">Letter</a></li>
+    </ul>
+
+  </nav>
+
+  <!-- HERO -->
+
+  <section class="hero">
+
+    <h1>To My Favourite person!</h1>
+
+    <p>
+      This thing is only a small proof
+      of how much I appreciate you,
+      your presence, your patience,
+      your love, and every little thing you do.
+    </p>
+
+    <button class="btn" onclick="showLove()">
+      Tekan saya please 💜
+    </button>
+
+  </section>
+
+  <!-- ABOUT -->
+
+  <section id="about">
+
+    <h2 class="section-title">
+      why i made this? what i wanna show?
+    </h2>
+
+    <div class="cards">
+
+      <div class="card">
+        <h3>Your Presence</h3>
+
+        <p>
+          Somehow, even the worst days become easier
+          when i finally can text you at the end of the day.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Your Kindness</h3>
+
+        <p>
+          You care about me in ways
+          most people don't.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Your Patience</h3>
+
+        <p>
+          Thanks sebab layan saya even saya banyak ragebait awak hehehehehe
+        </p>
+      </div>
+
+      <div class="card">
+        <h3>Your Smile and Laugh</h3>
+
+        <p>
+         I'm the happiest person on earth bila saya dapat buat awak senyum and gelak
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- GALLERY -->
+
+  <section id="gallery">
+
+    <h2 class="section-title">
+      my Fav Picture of you
+    </h2>
+
+    <div class="gallery">
+
+      <!-- REPLACE THESE WITH YOUR OWN PHOTOS -->
+
+      <img src="img1.jpeg">
+
+      <img src="img2.jpeg">
+
+      <img src="img3.jpeg">
+
+    </div>
+
+  </section>
+
+  <!-- LOVE LETTER -->
+
+  <section id="letter">
+
+    <h2 class="section-title">
+      Simple letter for you
+    </h2>
+
+    <div class="letter">
+
+      <p>
+        Thank you for existing in my life.
+        Thank you for your patience,
+        your softness, your effort,
+        and your love.
+      </p>
+
+      <br>
+
+      <p>
+        I know I may not always express things perfectly,
+        but I hope you know how much
+        you truly matter to me.
+      </p>
+
+      <br>
+
+      <p>
+        You've become one of the safest
+        and most comforting parts of my life,
+        and I genuinely appreciate every moment
+        we share together.
+      </p>
+
+      <br>
+
+      <p>
+        No matter where life takes us,
+        you'll always be someone incredibly special to me.
+      </p>
+
+      <br>
+
+      <p>💜</p>
+
+    </div>
+
+  </section>
+
+  <!-- REASONS -->
+
+  <section>
+
+    <h2 class="section-title">
+      Infinite Reasons
+    </h2>
+
+    <div class="reason-box">
+
+      <button class="btn" onclick="generateReason()">
+        Show Another Reason
+      </button>
+
+      <div class="reason" id="reason">
+        You make life feel lighter.
+      </div>
+
+    </div>
+
+  </section>
+
+  <!-- FOOTER -->
+
+  <footer>
+    For you, from you 💜
+  </footer>
+
+  <!-- MUSIC -->
+
+  <audio id="bgMusic" loop>
+
+    <!-- PUT YOUR MUSIC FILE NAME HERE -->
+    <source src="music/Nadin Amizah - Kekal (Official Lyric Video).mp3" type="audio/mpeg">
+
+  </audio>
+
+  <!-- JAVASCRIPT -->
+
+  <script>
+
+    /* =========================
+       REASONS ARRAY
+    ========================= */
+
+    const reasons = [
+
+      "You always know how to calm me down.",
+
+      "You make ordinary moments feel special.",
+
+      "Your voice comforts me.",
+
+      "You understand me in ways others can't.",
+
+      "You make me genuinely happy.",
+
+      "You stayed even when things got hard.",
+
+      "You're my favorite notification.",
+
+      "Your smile makes my day better.",
+
+      "You make life feel warmer.",
+
+      "You are irreplaceable to me."
+
+    ];
+
+    /* =========================
+       GENERATE REASON
+    ========================= */
+
+    function generateReason(){
+
+      const random =
+      reasons[Math.floor(Math.random() * reasons.length)];
+
+      document.getElementById("reason").innerText = random;
+    }
+
+    /* =========================
+       FLOATING HEARTS
+    ========================= */
+
+    function createHeart(){
+
+      const heart = document.createElement("div");
+
+      heart.classList.add("heart");
+
+      heart.innerHTML = "💜";
+
+      heart.style.left = Math.random() * 100 + "vw";
+
+      heart.style.fontSize =
+      Math.random() * 20 + 15 + "px";
+
+      document.body.appendChild(heart);
+
+      setTimeout(() => {
+        heart.remove();
+      }, 4000);
+    }
+
+    setInterval(createHeart, 400);
+
+    /* =========================
+       BUTTON FUNCTION
+    ========================= */
+
+    function showLove(){
+
+      alert("I appreciate you more than words can explain 💜");
+
+      const music =
+      document.getElementById("bgMusic");
+
+      music.play();
+    }
+
+  </script>
+
+</body>
+</html>
